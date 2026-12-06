@@ -1,0 +1,20 @@
+# Fichiers communs à tout le monorepo
+# (backend/ et frontend/ ont aussi leur propre .gitignore)
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Secrets et variables locales : ne jamais les committer
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
