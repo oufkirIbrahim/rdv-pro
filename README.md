@@ -32,6 +32,8 @@ cd backend
 ./mvnw verify            # tests d'intégration sur un vrai PostgreSQL (Testcontainers, Docker requis)
 ```
 
+Tu peux lancer l'appli depuis `backend/` ou depuis la racine (IntelliJ) : le `compose.yaml` de la racine inclut celui de `backend/`.
+
 Le frontend sera ajouté plus tard dans la phase 1.
 
 ## Stratégie de branches (Git flow simplifié)
