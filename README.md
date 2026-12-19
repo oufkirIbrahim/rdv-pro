@@ -10,7 +10,7 @@ Projet d'apprentissage construit étape par étape, de Java / Angular jusqu'au c
 
 | Dossier     | Contenu                                                        |
 |-------------|----------------------------------------------------------------|
-| `backend/`  | API REST Spring Boot (Java 21, Maven), à générer en phase 1    |
+| `backend/`  | API REST Spring Boot (Java 21, Maven), PostgreSQL + Flyway     |
 | `frontend/` | Application web Angular, à générer en phase 1                  |
 | `infra/`    | Docker Compose, puis Kubernetes et Terraform (phases 3, 7, 8)  |
 | `docs/`     | Cahier des charges, document de conception, ADR, maquettes     |
@@ -24,7 +24,15 @@ Projet d'apprentissage construit étape par étape, de Java / Angular jusqu'au c
 
 ## Démarrer en local
 
-À venir : les instructions seront ajoutées quand le backend et le frontend seront générés.
+### Backend
+
+```bash
+cd backend
+./mvnw spring-boot:run   # démarre PostgreSQL 16 (compose.yaml) puis l'API ; Flyway crée le schéma
+./mvnw verify            # tests d'intégration sur un vrai PostgreSQL (Testcontainers, Docker requis)
+```
+
+Le frontend sera ajouté plus tard dans la phase 1.
 
 ## Stratégie de branches (Git flow simplifié)
 
