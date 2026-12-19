@@ -10,4 +10,4 @@
 ## Checklist
 - [ ] Titre et commits au format Conventional Commits (`feat:`, `fix:`, `docs:`...)
 - [ ] Tests ajoutés ou mis à jour
-- [ ] Build backend (`./gradlew build`) et frontend (`npm run build`) OK
+- [ ] Build backend (`./mvnw verify`) et frontend (`npm run build`) OK
