@@ -1,0 +1,12 @@
+# Point d'entrée Docker Compose à la racine du dépôt.
+#
+# Spring Boot cherche compose.yaml dans le dossier de lancement (working directory).
+# IntelliJ lance souvent l'appli depuis la racine rdv-pro/ : sans ce fichier, Spring Boot
+# ne trouve pas backend/compose.yaml et l'application refuse de démarrer.
+#
+# "include" réutilise la définition de backend/compose.yaml : il n'y a qu'un seul endroit
+# à modifier. Les deux chemins (racine ou backend/) démarrent le même projet "slotly".
+name: slotly
+
+include:
+  - backend/compose.yaml
