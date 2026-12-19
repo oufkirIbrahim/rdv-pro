@@ -10,21 +10,29 @@ Projet d'apprentissage construit étape par étape, de Java / Angular jusqu'au c
 
 | Dossier     | Contenu                                                        |
 |-------------|----------------------------------------------------------------|
-| `backend/`  | API REST Spring Boot (Java 21, Maven), à générer en phase 1    |
+| `backend/`  | API REST Spring Boot (Java 21, Gradle), PostgreSQL + Flyway    |
 | `frontend/` | Application web Angular, à générer en phase 1                  |
 | `infra/`    | Docker Compose, puis Kubernetes et Terraform (phases 3, 7, 8)  |
 | `docs/`     | Cahier des charges, document de conception, ADR, maquettes     |
 
 ## Prérequis
 
-- JDK 21 (via SDKMAN), Maven (ou le wrapper `./mvnw` fourni)
+- JDK 21 (via SDKMAN) ; Gradle est fourni par le wrapper `./gradlew`
 - Node.js 22 LTS et Angular CLI
 - Docker
 - Git
 
 ## Démarrer en local
 
-À venir : les instructions seront ajoutées quand le backend et le frontend seront générés.
+### Backend
+
+```bash
+cd backend
+./gradlew bootRun   # démarre PostgreSQL 16 (compose.yaml) puis l'API ; Flyway crée le schéma
+./gradlew test      # tests d'intégration sur un vrai PostgreSQL (Testcontainers, Docker requis)
+```
+
+Le frontend sera ajouté plus tard dans la phase 1.
 
 ## Stratégie de branches (Git flow simplifié)
 
