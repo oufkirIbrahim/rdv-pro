@@ -1,0 +1,26 @@
+# Base de données locale pour le développement.
+# Spring Boot (module spring-boot-docker-compose) démarre ce fichier tout seul
+# quand tu lances l'application, et y branche la datasource automatiquement.
+# Tu peux aussi le lancer à la main : docker compose up -d
+services:
+  postgres:
+    image: 'postgres:16-alpine'   # version figée : jamais "latest" (builds reproductibles)
+    container_name: slotly-postgres
+    environment:
+      POSTGRES_DB: slotly
+      POSTGRES_USER: slotly
+      POSTGRES_PASSWORD: slotly    # mot de passe de dev uniquement, jamais en prod
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - '5432:5432'                # port fixe pour s'y connecter depuis IntelliJ / psql
+    volumes:
+      - slotly-pgdata:/var/lib/postgresql/data   # les données survivent à un redémarrage
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U slotly -d slotly']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  slotly-pgdata:
