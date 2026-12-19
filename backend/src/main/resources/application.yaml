@@ -1,3 +1,32 @@
 spring:
   application:
     name: slotly
+
+  # Connexion à PostgreSQL. En local, spring-boot-docker-compose remplace ces valeurs
+  # par celles du conteneur de compose.yaml ; elles servent si tu lances la base à la main.
+  # Les variables d'environnement (DB_URL...) permettront de surcharger en prod.
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/slotly}
+    username: ${DB_USER:slotly}
+    password: ${DB_PASSWORD:slotly}
+
+  jpa:
+    # Flyway crée le schéma ; Hibernate vérifie seulement que les entités correspondent.
+    hibernate:
+      ddl-auto: validate
+    # Pas de requêtes SQL déclenchées pendant le rendu des vues (piège classique de perf).
+    open-in-view: false
+    properties:
+      hibernate:
+        # Tous les Instant / OffsetDateTime sont lus et écrits en UTC.
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  docker:
+    compose:
+      # On garde le conteneur allumé quand l'appli s'arrête (redémarrages plus rapides).
+      lifecycle-management: start-only
