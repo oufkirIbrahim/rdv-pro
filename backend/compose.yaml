@@ -2,6 +2,10 @@
 # Spring Boot (module spring-boot-docker-compose) démarre ce fichier tout seul
 # quand tu lances l'application, et y branche la datasource automatiquement.
 # Tu peux aussi le lancer à la main : docker compose up -d
+# Nom de projet fixe : le même conteneur et le même volume sont utilisés,
+# que l'appli soit lancée depuis backend/ ou depuis la racine du dépôt.
+name: slotly
+
 services:
   postgres:
     image: 'postgres:16-alpine'   # version figée : jamais "latest" (builds reproductibles)
