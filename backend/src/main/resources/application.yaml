@@ -10,6 +10,12 @@ spring:
     username: ${DB_USER:slotly}
     password: ${DB_PASSWORD:slotly}
 
+  # Compte unique et provisoire de l'API (HTTP Basic), remplacé par Keycloak en phase 2.
+  security:
+    user:
+      name: ${API_USER:slotly}
+      password: ${API_PASSWORD:slotly}
+
   jpa:
     # Flyway crée le schéma ; Hibernate vérifie seulement que les entités correspondent.
     hibernate:
