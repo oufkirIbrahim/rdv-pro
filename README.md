@@ -34,6 +34,9 @@ cd backend
 
 Tu peux lancer l'appli depuis `backend/` ou depuis la racine (IntelliJ) : le `compose.yaml` de la racine inclut celui de `backend/`.
 
+Documentation interactive de l'API (Swagger UI) : <http://localhost:8080/swagger-ui.html>.
+Clique sur « Authorize » et saisis le compte provisoire défini dans `application.yaml`.
+
 Le frontend sera ajouté plus tard dans la phase 1.
 
 ## Stratégie de branches (Git flow simplifié)
