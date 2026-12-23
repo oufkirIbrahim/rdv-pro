@@ -168,6 +168,37 @@ class CatalogApiTests {
         send(post(servicesUrl), json).andExpect(status().isBadRequest());
     }
 
+    @Test
+    void nommeChaqueChampInvalide() throws Exception {
+        send(post(servicesUrl).header("Accept-Language", "en"), """
+                {"name": "Coupe", "durationMinutes": 0}""")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.errors.length()").value(2))
+                .andExpect(jsonPath("$.errors.durationMinutes").value("doit être supérieur à 0"))
+                .andExpect(jsonPath("$.errors.price").value("ne doit pas être nul"));
+    }
+
+    @Test
+    void nommeLeChampDuMauvaisType() throws Exception {
+        send(post(servicesUrl), """
+                {"name": "Coupe", "durationMinutes": "abc", "price": 25}""")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.durationMinutes").value("valeur ou format invalide"));
+        send(post(servicesUrl), """
+                {"name": "Coupe", "durationMinutes": 30, "price": 25, "staffIds": ["abc"]}""")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.staffIds").exists());
+    }
+
+    @Test
+    void refuseUnJsonIllisible() throws Exception {
+        send(post(servicesUrl), "{\"name\": ")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Le corps de la requête est absent ou n'est pas un JSON valide"))
+                .andExpect(jsonPath("$.errors").doesNotExist());
+    }
+
     private String createWithAlice() throws Exception {
         return create(servicesUrl, """
                 {"name": "Coupe", "durationMinutes": 30, "price": 25, "bufferAfterMinutes": 10,

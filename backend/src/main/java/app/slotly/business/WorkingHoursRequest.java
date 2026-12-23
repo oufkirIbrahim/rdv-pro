@@ -13,8 +13,9 @@ record WorkingHoursRequest(
         @NotNull LocalTime endTime) {
 
     // Règle qui porte sur deux champs : une annotation sur un seul champ ne suffit pas.
+    // Le nom isEndTimeValid fait apparaître l'erreur sur "endTime" (voir ApiExceptionHandler).
     @AssertTrue(message = "l'heure de fin doit être après l'heure de début")
-    boolean isRangeValid() {
+    boolean isEndTimeValid() {
         return startTime == null || endTime == null || endTime.isAfter(startTime);
     }
 }

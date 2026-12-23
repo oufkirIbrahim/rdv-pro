@@ -96,6 +96,14 @@ class BusinessApiTests {
     }
 
     @Test
+    void nommeLeFuseauHoraireInvalide() throws Exception {
+        send(post("/api/businesses"), """
+                {"name": "Salon", "slug": "ok", "timeZone": "Mars/Olympus"}""")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.timeZone").exists());
+    }
+
+    @Test
     void supprimeUnEtablissement() throws Exception {
         send(delete(businessUrl)).andExpect(status().isNoContent());
         send(get(businessUrl)).andExpect(status().isNotFound());
@@ -158,7 +166,8 @@ class BusinessApiTests {
                 .andExpect(status().isConflict());
         send(post(hoursUrl), """
                 {"dayOfWeek": "FRIDAY", "startTime": "12:00", "endTime": "09:00"}""")
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.endTime").value("l'heure de fin doit être après l'heure de début"));
 
         send(delete(hoursUrl + "/" + mondayId)).andExpect(status().isNoContent());
         send(get(hoursUrl)).andExpect(jsonPath("$", hasSize(1)));

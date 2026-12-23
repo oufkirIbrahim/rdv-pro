@@ -16,6 +16,11 @@ spring:
       name: ${API_USER:slotly}
       password: ${API_PASSWORD:slotly}
 
+  # Messages de validation toujours en français, quelle que soit la langue du navigateur.
+  web:
+    locale: fr
+    locale-resolver: fixed
+
   jpa:
     # Flyway crée le schéma ; Hibernate vérifie seulement que les entités correspondent.
     hibernate:
